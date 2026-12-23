@@ -1,0 +1,12 @@
+{
+  "name": "kachestvo-arch",
+  "owner": {"name": "arhitektorv"},
+  "plugins": [
+    {
+      "name": "kachestvo-arch",
+      "source": "./",
+      "description": "Контроль качества: бриф, проверка, оценка от 1 до 100, длинные задачи."
+    }
+  ],
+  "metadata": {"description": "Плагин kachestvo-arch: контроль качества работы агента."}
+}

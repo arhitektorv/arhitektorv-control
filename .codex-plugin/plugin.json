@@ -1,0 +1,24 @@
+{
+  "name": "kachestvo-arch",
+  "version": "1.0.1",
+  "description": "Помогает агенту поднять планку до начала работы и найти ошибки до сдачи: сильный бриф с проверкой, поиск слабых мест, независимая оценка от 1 до 100 со списком правок, присмотр за длинными задачами. Для текстов, расчётов, планов, рекламы и кода.",
+  "author": {
+    "name": "arhitektorv",
+    "url": "https://arhitektorv.com"
+  },
+  "keywords": ["качество", "проверка", "оценка", "бриф", "ревью", "review"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Контроль качества",
+    "shortDescription": "Бриф, проверка и оценка работы от 1 до 100",
+    "developerName": "arhitektorv",
+    "category": "Productivity",
+    "capabilities": ["Read"],
+    "defaultPrompt": [
+      "Оцени этот план от 1 до 100 и скажи, что исправить. Используй $kachestvo-ocenka.",
+      "Найди, где это сломается. Используй $kachestvo-proverka."
+    ],
+    "screenshots": []
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}
