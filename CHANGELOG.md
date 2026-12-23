@@ -1,5 +1,11 @@
 # Изменения
 
+## 1.1.0 (23.12.2026)
+
+- Новое имя: Arhitektorv Control. Навыки и помощники называются по-английски: `control-brief`, `control-check`, `control-score`, `control-long-tasks`.
+- Описание на английском, русское лежит в `README.ru.md`. Правила проверки не менялись.
+- Стояла версия 1.0.x: удалите `kachestvo-arch` и установите `arhitektorv-control`.
+
 ## 1.0.1 (23.12.2026)
 
 - Команды установки для Codex и иконка.

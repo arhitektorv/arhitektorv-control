@@ -1,75 +1,67 @@
-# Контроль качества
+# Arhitektorv Control
 
-Бесплатный плагин для Claude и Codex. Помогает агенту хорошо понять задачу до начала и найти ошибки до того, как результат увидит
-клиент. Подходит для текстов, смет, договоров, планов, отчётов, рекламы, кода и настроек.
+A free plugin for Claude and Codex that helps the agent understand an important task before it starts and find mistakes before your client does. It works on texts, estimates, contracts, plans, reports, ads, code and configuration.
 
-Плагин независимый: Anthropic и OpenAI его не выпускали.
+**The skills, checklists and answer templates inside the plugin are written in Russian.** It has been tested with Russian requests only. [Описание на русском](README.ru.md)
 
-## Как начать
+This is an independent plugin. It is not made or endorsed by Anthropic or OpenAI.
 
-| Напишите | Что будет |
-|---|---|
-| «Оцени этот план от 1 до 100» | Балл, таблица по семи критериям и правки, с которых начать |
-| «Найди ошибки в смете до отправки клиенту» | Список: что не так, чем подтверждено, как исправить |
-| «Составь сильное задание: нужна страница для курса» | Бриф с целью, границами и проверкой «готово» |
-| «Обработай 800 карточек и не потеряй по дороге» | Пробная порция, срок, отметки о ходе и сверка в конце |
+## What you can ask
 
-Навыки включаются и сами, когда работа важная.
+| Say | Meaning | What you get |
+|---|---|---|
+| «Оцени этот план от 1 до 100» | Score this plan from 1 to 100 | A score, a table with seven criteria and the fixes to start with |
+| «Найди ошибки в смете до отправки клиенту» | Find mistakes in this estimate before I send it | A list: what is wrong, the evidence, how to fix it |
+| «Составь сильное задание: нужна страница для курса» | Write a strong brief for a course page | A brief with a goal, limits and a yes/no definition of done |
+| «Обработай 800 карточек и не потеряй по дороге» | Process 800 product cards without losing any | A trial batch, an estimate, progress marks and a final count |
 
-## Установка
+Claude can also pick up the skills by itself when the work looks important.
 
-Программы, ключи и подписки ставить не нужно.
+## Install
 
-| Где | Как |
-|---|---|
-| Claude, приложение или сайт | Настройки (Customize) → Plugins → Add → Upload plugin → архив плагина |
-| Claude Code | Распакуйте архив в постоянную папку и выполните в ней две команды (ниже) |
-| Codex | Распакуйте архив в постоянную папку и выполните в ней две команды для Codex (ниже) |
+You need Claude or Codex. No other programs or keys are required.
 
-Команды для Claude Code. Папку после установки не удаляйте: плагин работает из неё.
+In Claude Code:
 
 ```bash
-claude plugin marketplace add "$PWD"
-claude plugin install kachestvo-arch@kachestvo-arch
+claude plugin marketplace add arhitektorv/arhitektorv-control
+claude plugin install arhitektorv-control@arhitektorv-control
 ```
 
-Команды для Codex, в той же папке:
+In the Claude app: download the [latest archive](https://github.com/arhitektorv/arhitektorv-control/releases/latest/download/arhitektorv-control.zip), then open Customize → Plugins → Add → Upload plugin.
+
+In Codex: unpack the archive into a permanent folder and run these commands in it.
 
 ```bash
 codex plugin marketplace add "$PWD"
-codex plugin add kachestvo-arch@kachestvo-arch
+codex plugin add arhitektorv-control@arhitektorv-control
 ```
 
-## Что внутри
+## What is inside
 
-| Часть | Зачем |
+| Part | Purpose |
 |---|---|
-| `kachestvo-brif` | Поднять планку до начала: цель, метод, границы, проверка |
-| `kachestvo-proverka` | Найти, где работа сломается, и подтвердить это |
-| `kachestvo-ocenka` | Балл от 1 до 100 и правки по важности |
-| `kachestvo-dolgie` | Длинная задача не зависает молча и не теряет данные |
-| 3 помощника | Проверяют цель, ошибки и метод, не видя, как работа делалась |
-| Проверки для 12 видов работ | Вопросы с ответом да или нет: от письма клиенту до выкладки сайта |
-| Как судить честно | Почему плагин устроен так, со ссылками на исследования и документацию |
+| `control-brief` | Sets the goal, method, limits and checks before the work starts |
+| `control-check` | Finds where the work will break and backs each finding with evidence |
+| `control-score` | Gives a score from 1 to 100 and fixes in order of importance |
+| `control-long-tasks` | Keeps long tasks from stalling silently or losing data |
+| 3 subagents | Review the goal, the errors and the method without seeing how the work was done |
+| Checklists | Yes/no questions for 12 kinds of work, from a client email to a website release |
 
-## Сколько это стоит
+## Usage limits
 
-Плагин бесплатный, но проверка расходует лимит вашей подписки. Полная оценка запускает трёх помощников и тратит в несколько раз больше
-быстрой. Для короткой работы плагин берёт быструю, полную можно попросить словом «полностью».
+The plugin is free, but reviews use your plan's limits. A full score runs three subagents and uses several times more than a quick one. For short work the plugin takes the quick mode.
 
-## Какие данные уходят
+## Data
 
-Своих подключений у плагина нет, автору ничего не отправляется. Работу читает Claude или Codex по правилам их сервиса. Помощник может
-открыть сайт, упомянутый в работе, чтобы проверить факт.
+The plugin has no connectors, hooks or servers of its own, and sends nothing to its author. Claude or Codex reads your work under the terms of that service. A subagent may open a website mentioned in the work to check a fact.
 
-## Ограничения
+## Limitations
 
-- Помощники рассчитаны на Claude Code и Cowork. В обычном чате Claude проверка идёт одним проходом: её делает тот же, кто
-  выполнял работу, поэтому она слабее. Плагин скажет об этом.
-- Балл не точный прибор: два запуска могут разойтись на несколько баллов. Смотрите на список правок.
-- Проверка договора не заменяет юриста, проверка расчёта не заменяет бухгалтера.
-- Помощник, который ищет ошибки, умеет запускать команды, чтобы считать и проверять тесты. Менять файлы ему запрещено указанием, а
-  согласие на команды спрашивает сама программа по вашим настройкам.
-- Установка в Codex и Claude Code проверена на macOS. На Windows и в разговоре в Codex плагин ещё не проверялся.
+- Subagents are meant for Claude Code and Cowork. In a regular Claude chat the same Claude that did the work also reviews it, so the review is weaker. The plugin tells you when this happens.
+- The score is not a precise measurement. Two runs can differ by a few points, so look at the list of fixes first.
+- A contract review does not replace a lawyer, and a calculation check does not replace an accountant.
+- The subagent that looks for errors can run shell commands to recalculate numbers and run tests. Its instructions forbid changing files, and your own permission settings decide which commands need your approval.
+- Installation was tested in Claude Code and Codex on macOS. Windows has not been tested.
 
-Что изменилось: `CHANGELOG.md`. Условия использования: `LICENSE`.
+Changes: [CHANGELOG.md](CHANGELOG.md). Terms: [LICENSE](LICENSE).

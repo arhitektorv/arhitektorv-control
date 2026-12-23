@@ -1,12 +1,12 @@
 {
-  "name": "kachestvo-arch",
-  "displayName": "Контроль качества",
-  "version": "1.0.1",
-  "description": "Помогает агенту поднять планку до начала работы и найти ошибки до сдачи: сильный бриф с проверкой, поиск слабых мест, независимая оценка от 1 до 100 со списком правок, присмотр за длинными задачами. Для текстов, расчётов, планов, рекламы и кода.",
+  "name": "arhitektorv-control",
+  "displayName": "Arhitektorv Control",
+  "version": "1.1.0",
+  "description": "Helps the agent set a clear goal before important work and find mistakes before delivery: a strong brief with checks, a search for weak points, an independent score from 1 to 100 with a list of fixes, and oversight of long tasks. For texts, calculations, plans, ads and code. The instructions are in Russian.",
   "author": {
     "name": "arhitektorv",
     "url": "https://arhitektorv.com"
   },
-  "keywords": ["качество", "проверка", "оценка", "бриф", "ревью", "review"],
+  "keywords": ["quality", "review", "brief", "score", "russian"],
   "license": "SEE LICENSE IN LICENSE"
 }

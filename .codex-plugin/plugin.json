@@ -1,22 +1,22 @@
 {
-  "name": "kachestvo-arch",
-  "version": "1.0.1",
-  "description": "Помогает агенту поднять планку до начала работы и найти ошибки до сдачи: сильный бриф с проверкой, поиск слабых мест, независимая оценка от 1 до 100 со списком правок, присмотр за длинными задачами. Для текстов, расчётов, планов, рекламы и кода.",
+  "name": "arhitektorv-control",
+  "version": "1.1.0",
+  "description": "Helps the agent set a clear goal before important work and find mistakes before delivery: a strong brief with checks, a search for weak points, an independent score from 1 to 100 with a list of fixes, and oversight of long tasks. For texts, calculations, plans, ads and code. The instructions are in Russian.",
   "author": {
     "name": "arhitektorv",
     "url": "https://arhitektorv.com"
   },
-  "keywords": ["качество", "проверка", "оценка", "бриф", "ревью", "review"],
+  "keywords": ["quality", "review", "brief", "score", "russian"],
   "skills": "./skills/",
   "interface": {
-    "displayName": "Контроль качества",
-    "shortDescription": "Бриф, проверка и оценка работы от 1 до 100",
+    "displayName": "Arhitektorv Control",
+    "shortDescription": "Brief, review and score work from 1 to 100",
     "developerName": "arhitektorv",
     "category": "Productivity",
     "capabilities": ["Read"],
     "defaultPrompt": [
-      "Оцени этот план от 1 до 100 и скажи, что исправить. Используй $kachestvo-ocenka.",
-      "Найди, где это сломается. Используй $kachestvo-proverka."
+      "Оцени этот план от 1 до 100 и скажи, что исправить. Используй $control-score.",
+      "Найди, где это сломается. Используй $control-check."
     ],
     "screenshots": []
   },
