@@ -37,6 +37,10 @@ codex plugin marketplace add "$PWD"
 codex plugin add arhitektorv-control@arhitektorv-control
 ```
 
+Since version 0.176 Codex shows the model only skill names, without descriptions. To let the plugin start by itself, run
+`codex features disable omit_skill_descriptions` once and restart Codex. Or name the plugin in your request: "Use Arhitektorv Control: …". Do not tell it "run nothing": Codex reads a skill
+with a shell command and would skip the plugin. Say "change nothing" instead.
+
 ## What is inside
 
 | Part | Purpose |
@@ -62,6 +66,6 @@ The plugin has no connectors, hooks or servers of its own, and sends nothing to 
 - The score is not a precise measurement. Two runs can differ by a few points, so look at the list of fixes first.
 - A contract review does not replace a lawyer, and a calculation check does not replace an accountant.
 - The subagent that looks for errors can run shell commands to recalculate numbers and run tests. Its instructions forbid changing files, and your own permission settings decide which commands need your approval.
-- Installation was tested in Claude Code and Codex on macOS. Windows has not been tested.
+- Tested in live conversations in Codex on macOS and installed in Claude Code. Windows, the Claude app and Cowork have not been tested.
 
 Changes: [CHANGELOG.md](CHANGELOG.md). Terms: [LICENSE](LICENSE).
