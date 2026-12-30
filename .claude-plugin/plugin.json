@@ -1,7 +1,7 @@
 {
   "name": "arhitektorv-control",
   "displayName": "Arhitektorv Control",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Helps the agent set a clear goal before important work and find mistakes before delivery: a strong brief with checks, a search for weak points, an independent score from 1 to 100 with a list of fixes, and oversight of long tasks. For texts, calculations, plans, ads and code. The instructions are in Russian.",
   "author": {
     "name": "arhitektorv",
